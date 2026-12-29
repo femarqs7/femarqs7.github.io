@@ -328,7 +328,7 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
       // no-cors: o Google não deixa o site ler a resposta, só uma falha de conexão é detectada
       await fetch(DESTINO, {method: 'POST', mode: 'no-cors', body: corpo});
       form.reset(); $('#msg-l').textContent = 'Conte um pouco mais'; $('#msg').placeholder = '';
-      diz('Mensagem enviada. Respondo no e-mail que você informou. Se preferir, escreva para', true);
+      diz('Mensagem enviada. Em breve entro em contato.');
     } catch { diz('Não consegui enviar agora. Tente de novo ou escreva para', true); }
     botao.disabled = false;
   };
