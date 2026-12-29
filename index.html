@@ -191,13 +191,13 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
   <div class="in"><form id="form">
     <fieldset><legend><h2>Qual é a sua maior dificuldade hoje?</h2></legend>
       <div class="ops" id="ops"></div></fieldset>
-    <div class="campo"><label for="msg" id="msg-l">Conte um pouco mais</label><textarea id="msg" name="mensagem" rows="4" required></textarea></div>
+    <div class="campo"><label for="msg" id="msg-l">Conte um pouco mais</label><textarea id="msg" maxlength="4000" name="mensagem" rows="4" required></textarea></div>
     <div class="par">
       <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
-      <div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+      <div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" pattern=".+@.+[.].+" title="Informe um e-mail completo, como nome@exemplo.com" autocomplete="email" required></div>
     </div>
     <input class="mel" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
-    <div class="envia"><button class="bt" type="submit">Enviar mensagem</button><p id="aviso" class="mute"></p></div>
+    <div class="envia"><button class="bt" type="submit">Enviar mensagem</button></div>
     <p id="status" role="status"></p>
   </form></div>
 </section>
@@ -292,8 +292,9 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
 <script>
 // Formulário de contato
 {
-  // ENVIO DIRETO: cole aqui o endereço do seu formulário (ex.: Formspree). Vazio = abre o e-mail do visitante com a mensagem pronta.
-  const DESTINO = '';
+  // Google Forms que recebe as respostas, com o código de cada campo
+  const DESTINO = 'https://docs.google.com/forms/d/e/1FAIpQLSckEW3rPkvMa0bub6VmtqTY0BdcQSrRbvmR-NX-SD0sLDD9kA/formResponse';
+  const CAMPOS = {dificuldade: 'entry.107467138', mensagem: 'entry.2065024475', nome: 'entry.1804492707', email: 'entry.1264741186'};
   const EMAIL = 'felipe-marques@live.com';
   // [opção, pergunta seguinte, exemplo de resposta]
   const temas = [
@@ -316,21 +317,18 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
     status.textContent = texto;
     if (comEmail) { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; status.append(' ', a); }
   };
-  if (!DESTINO) $('#aviso').textContent = 'O botão abre o seu programa de e-mail com a mensagem pronta. É só confirmar o envio por lá.';
   form.onsubmit = async e => {
     e.preventDefault();
     const d = new FormData(form); if (d.get('_gotcha')) return;
-    if (!DESTINO) {
-      const corpo = [d.get('mensagem'), '', d.get('nome'), d.get('email')].join('\r\n'), a = document.createElement('a');
-      a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.get('dificuldade') + ' | ' + d.get('nome'))}&body=${encodeURIComponent(corpo)}`;
-      document.body.append(a); a.click(); a.remove();
-      return diz('O e-mail não abriu? Escreva para', true);
-    }
+    const corpo = new URLSearchParams();
+    for (const [campo, codigo] of Object.entries(CAMPOS)) corpo.set(codigo, d.get(campo).trim());
+    if ([...corpo.values()].some(v => !v)) return diz('Preencha a mensagem e o seu nome antes de enviar.');
     botao.disabled = true; diz('Enviando...');
     try {
-      const r = await fetch(DESTINO, {method: 'POST', body: d, headers: {Accept: 'application/json'}});
-      if (!r.ok) throw Error(r.status);
-      form.reset(); diz('Mensagem enviada. Respondo no e-mail que você informou.');
+      // no-cors: o Google não deixa o site ler a resposta, só uma falha de conexão é detectada
+      await fetch(DESTINO, {method: 'POST', mode: 'no-cors', body: corpo});
+      form.reset(); $('#msg-l').textContent = 'Conte um pouco mais'; $('#msg').placeholder = '';
+      diz('Mensagem enviada. Respondo no e-mail que você informou. Se preferir, escreva para', true);
     } catch { diz('Não consegui enviar agora. Tente de novo ou escreva para', true); }
     botao.disabled = false;
   };
