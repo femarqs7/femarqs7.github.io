@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Felipe Marques</title>
+<meta name="description" content="Felipe Marques, desenvolvedor front-end em São Paulo. Lojas Shopify e VTEX, React, Next.js e TypeScript.">
+<meta name="theme-color" content="#000000">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--mute:#a3a7ad;--line:#ffffff2e;--lado:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:#000}
+body{margin:0;background:#000;color:#fff;font:400 18px/1.55 Barlow,"DIN Alternate",Bahnschrift,"Segoe UI",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,h4,p,ul,dl,dd{margin:0;padding:0}ul{list-style:none}
+h1,h2,h3{text-transform:uppercase;font-weight:600;line-height:1.02;text-wrap:balance}
+h2{font-size:clamp(36px,5vw,68px)}
+a{color:inherit;text-underline-offset:.22em}
+:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.mute{color:var(--mute)}
+section{padding:clamp(72px,10vw,152px) var(--lado)}
+.in{max-width:1360px;margin-inline:auto;width:100%}
+
+nav{position:absolute;z-index:2;inset:0 0 auto;padding:16px var(--lado)}
+nav .in{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 32px}
+nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:500;font-size:16px}
+nav ul{display:flex;gap:0 32px}
+nav li a{background:linear-gradient(#fff,#fff) 0 calc(50% + 14px)/0 1px no-repeat;transition:background-size .3s}
+nav li a:hover{background-size:100% 1px}
+nav .nome{font-weight:600;font-size:18px}
+
+.cena{position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:radial-gradient(120% 90% at 75% 130%,#16365c 0 48%,#7fb4ea 60%,#0a1626 63%,#000 80%)}
+.cena canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.cena::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 35%,#000000a6 80%,#000)}
+.abre{min-height:100vh;min-height:100svh;padding-block:120px 40px}
+h1{font-size:clamp(46px,9vw,136px);letter-spacing:-.01em;line-height:.95}
+.cargo{font-size:clamp(20px,2.1vw,30px);line-height:1.35;margin-top:18px}
+.bt{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border:2px solid #fff;color:#fff;font-weight:600;font-size:17px;text-decoration:none;background:linear-gradient(#fff,#fff) 0 100%/100% 0 no-repeat;transition:background-size .28s,color .28s}
+.bt:hover{background-size:100% 100%;color:#000}
+.botoes{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
+.num{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:clamp(44px,7vw,88px);padding-top:24px;border-top:1px solid var(--line)}
+.num dt{font-size:clamp(32px,4vw,54px);font-weight:500;line-height:1}
+.num dd{margin-top:8px;line-height:1.3}
+
+.duas{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px clamp(32px,7vw,120px)}
+.duas p{font-size:clamp(20px,1.9vw,27px);line-height:1.45}
+
+#projetos{padding-top:0}
+.proj{border-top:1px solid var(--line);padding-block:clamp(36px,5vw,76px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:18px clamp(32px,7vw,120px);align-items:start}
+#projetos h2{margin-bottom:clamp(36px,5vw,72px)}
+.proj h3{font-size:clamp(34px,4.6vw,64px)}
+.proj p{font-size:20px;max-width:34em}.proj .tec{color:var(--mute);margin-bottom:10px}
+
+.branco{background:#fff;color:#000;color-scheme:light}
+.grupo{margin-top:clamp(36px,5vw,68px)}
+.grupo h3{font-size:22px;margin-bottom:16px}
+.lojas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:solid #000;border-width:1px 0 0 1px}
+.lojas li{border:solid #000;border-width:0 1px 1px 0;display:grid}
+.lojas li>*{min-height:clamp(130px,15vw,210px);padding:20px;display:flex;flex-direction:column;justify-content:space-between;text-decoration:none;font-weight:600;font-size:clamp(20px,2vw,28px);line-height:1.1;transition:background .2s,color .2s}
+.lojas a::after{content:"Visitar loja";font-size:16px;font-weight:500;text-decoration:underline;text-underline-offset:.22em}
+.lojas a:hover{background:#000;color:#fff}
+
+.exp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.6fr);gap:20px clamp(32px,5vw,80px);margin-top:clamp(44px,6vw,84px)}
+.exp>h3{font-size:24px;line-height:1.15}
+.exp li{display:grid;grid-template-columns:11em minmax(0,1fr);gap:4px 28px;padding-block:28px;border-top:1px solid var(--line)}
+.exp h4{font-size:26px;font-weight:600;line-height:1.2}
+.exp li p+p{margin-top:10px;max-width:60ch;color:#d5d8dc}
+.exp .q{color:var(--mute);font-variant-numeric:tabular-nums;padding-top:4px}
+
+.comp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:40px clamp(24px,3vw,48px);margin-top:clamp(36px,5vw,72px)}
+.comp h3,.form h3{font-size:22px;line-height:1.15;padding-bottom:16px;margin-bottom:10px;border-bottom:2px solid}
+.comp li{padding-block:6px}
+.form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px clamp(24px,4vw,64px);margin-top:clamp(36px,5vw,72px)}
+.form li{padding-block:8px;line-height:1.4}
+
+.fim{min-height:86vh}
+.fim h2{font-size:clamp(42px,7.5vw,112px)}
+.fim .bt{text-transform:none;overflow-wrap:anywhere}
+footer{padding:26px var(--lado)}footer .in{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;color:var(--mute)}
+footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:1000px){.lojas,.comp{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.duas,.proj,.exp,.form{grid-template-columns:minmax(0,1fr)}nav ul{gap:0 20px}}
+@media(max-width:600px){.exp li{grid-template-columns:minmax(0,1fr)}.comp{grid-template-columns:minmax(0,1fr)}nav li a{font-size:15px}nav ul{gap:0 16px}nav li:has([href="#formacao"]){display:none}.num{gap:14px}.num dd{font-size:15px}.botoes .bt{flex:1 1 140px;padding:0 16px}}
+/* Formulário */
+#form{max-width:820px}
+fieldset{border:0;margin:0;padding:0}legend{padding:0}
+.fim #form h2{font-size:clamp(36px,5vw,68px)}
+.ops{display:flex;flex-wrap:wrap;gap:10px;margin-top:32px}
+.ops label{position:relative;display:flex;align-items:center;min-height:48px;padding:8px 18px;border:1px solid #ffffff80;background:#0006;font-weight:500;line-height:1.25;cursor:pointer;transition:background .2s,color .2s}
+.ops label:hover{border-color:#fff;background:#ffffff24}
+.ops input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.ops label:has(:checked){background:#fff;color:#000;border-color:#fff}
+.ops label:has(:focus-visible){outline:2px solid #fff;outline-offset:3px}
+.campo{margin-top:28px}.campo label{display:block;font-weight:500;margin-bottom:8px}
+.campo input,.campo textarea{display:block;width:100%;min-height:52px;padding:12px 14px;border:1px solid #ffffff80;border-radius:0;background:#000000a6;color:#fff;font:inherit;resize:vertical}
+.campo ::placeholder{color:#a3a7ad;opacity:1}
+.campo :is(input,textarea):focus{border-color:#fff;outline:1px solid #fff;outline-offset:0}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+.mel{position:absolute;left:-9999px}
+.envia{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px;margin-top:32px}.envia p{flex:1 1 260px;font-size:16px;line-height:1.4}
+button.bt{font-family:inherit;border-radius:0;background-color:transparent;cursor:pointer}button.bt:disabled{opacity:.6;cursor:wait}
+#status{margin-top:18px;min-height:1.6em;font-weight:500}
+@media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}.envia .bt{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="Principal"><div class="in"><a class="nome" href="#">Felipe Marques</a>
+  <ul><li><a href="#projetos">Projetos</a></li><li><a href="#experiencia">Experiência</a></li><li><a href="#competencias">Competências</a></li><li><a href="#formacao">Formação</a></li><li><a href="#contato">Contato</a></li></ul>
+</div></nav>
+
+<main>
+<section class="cena abre">
+  <canvas data-vista="abertura" aria-hidden="true"></canvas>
+  <div class="in">
+    <h1>Felipe Marques</h1>
+    <p class="cargo">Desenvolvedor front-end de lojas virtuais e interfaces web. São Paulo, SP.</p>
+    <div class="botoes"><a class="bt" href="#projetos">Ver projetos</a><a class="bt" href="#contato">Contato</a><a class="bt" href="Curriculo_Felipe_Marques_site.pdf" download="Curriculo_Felipe_Marques.pdf">Baixar currículo</a></div>
+    <dl class="num">
+      <div><dt>2021</dt><dd>Início no front-end</dd></div>
+      <div><dt>8</dt><dd>Lojas VTEX e Shopify</dd></div>
+      <div><dt>2</dt><dd>Certificações VTEX</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section><div class="in duas">
+  <h2>Do suporte de TI ao front-end</h2>
+  <p>Trabalho com e-commerce, interfaces web e integrações. Antes disso, construí uma trajetória sólida em suporte e infraestrutura, até chegar a Analista de Suporte Sênior. Desde novembro de 2025, atuo de forma independente.</p>
+</div></section>
+
+<section id="projetos" style="scroll-margin-top:72px"><div class="in">
+  <h2>Projetos</h2>
+  <article class="proj"><h3>ARF Realty</h3><div><p class="tec">Next.js (App Router), API MLS</p><p>Aplicação imobiliária com internacionalização e páginas dinâmicas. A integração com a API MLS alimenta a listagem, os filtros e os detalhes dos imóveis.</p></div></article>
+  <article class="proj"><h3>Petrabags</h3><div><p class="tec">Shopify, Liquid</p><p>Evolução da loja com componentes Liquid, personalização de produtos, metafields e metaobjects, vitrines e filtros por variantes.</p></div></article>
+  <article class="proj"><h3>Intranet</h3><div><p class="tec">WordPress, SQLite, ACF</p><p>Intranet em WordPress com banco de dados SQLite. Os logins são administrados em um dashboard próprio, criado dentro das páginas do WordPress, e toda a personalização é feita com ACF.</p></div></article>
+</div></section>
+
+<section class="branco" id="lojas"><div class="in">
+  <h2>Lojas em que trabalhei</h2>
+  <div class="grupo"><h3>VTEX</h3><ul class="lojas">
+    <li><a href="https://www.arno.com.br/" target="_blank" rel="noopener">Arno</a></li>
+    <li><a href="https://loja.karcher.com.br/" target="_blank" rel="noopener">Kärcher</a></li>
+    <li><a href="https://www.oriba.com.br/" target="_blank" rel="noopener">Oriba</a></li>
+    <li><a href="https://www.dpaschoal.com.br/" target="_blank" rel="noopener">DPaschoal</a></li></ul></div>
+  <div class="grupo"><h3>Shopify</h3><ul class="lojas">
+    <li><a href="https://www.hunterfan.com.br/" target="_blank" rel="noopener">Hunter Ventiladores</a></li>
+    <li><a href="https://www.nutribulletbrasil.com.br/" target="_blank" rel="noopener">Nutribullet</a></li>
+    <li><a href="https://www.irobotloja.com.br/" target="_blank" rel="noopener">iRobot</a></li>
+    <li><a href="https://cleantechoficial.com.br/" target="_blank" rel="noopener">Clean Tech</a></li></ul></div>
+</div></section>
+
+<section id="experiencia"><div class="in">
+  <h2>Experiência</h2>
+  <div class="exp"><h3>Desenvolvimento front-end</h3><ul>
+    <li><span class="q">nov/2025 – atual</span><div><h4>Freelancer</h4><p>Desenvolvedor Front-end</p><p>Soluções web e e-commerce para clientes, com Shopify/Liquid, JavaScript, TypeScript, React, Next.js e WordPress. Componentes, personalização de produtos, integrações com APIs, SEO técnico e otimização da experiência de compra.</p></div></li>
+    <li><span class="q">jan/2024 – nov/2025</span><div><h4>Wicomm / Projetos Groupe SEB</h4><p>Desenvolvedor Front-end</p><p>Interfaces e funcionalidades de e-commerce em plataformas como Shopify e VTEX: componentes, integrações, templates, customizações de storefront e ajustes na experiência de compra, com JavaScript e TypeScript.</p></div></li>
+    <li><span class="q">jun/2023 – jan/2024</span><div><h4>M3 / Cadastra</h4><p>Desenvolvedor Front-end</p><p>Projetos de comércio eletrônico: desenvolvimento e manutenção de interfaces e componentes, correções e evolução de funcionalidades.</p></div></li>
+    <li><span class="q">set/2021 – jun/2022</span><div><h4>Wicomm</h4><p>Desenvolvedor Front-end</p><p>Projetos de e-commerce, com foco em implementação de interfaces, manutenção e resolução de problemas.</p></div></li>
+  </ul></div>
+  <div class="exp"><h3>Suporte e infraestrutura</h3><ul>
+    <li><span class="q">dez/2013 – jun/2021</span><div><h4>Betaclean</h4><p>Analista de Suporte Sênior</p><p>Suporte técnico e infraestrutura de TI, com evolução até o cargo sênior.</p></div></li>
+    <li><span class="q">jul/2013 – dez/2013</span><div><h4>Asyst International + Rhealeza</h4><p>Analista Field Service</p><p>Suporte a usuários e aplicações, gestão de perfis e objetos no Active Directory, impressoras de rede e manutenção de computadores.</p></div></li>
+    <li><span class="q">mai/2012 – mar/2013</span><div><h4>Sonda IT</h4><p>Analista de Processos / Analista de Suporte N2</p><p>Mapeamento de processos, documentação e propostas de melhoria com base em ITIL e COBIT. Administração de sistemas internos, suporte remoto e configuração de softwares e impressoras.</p></div></li>
+  </ul></div>
+</div></section>
+
+<section class="branco" id="competencias"><div class="in">
+  <h2>Competências</h2>
+  <div class="comp">
+    <div><h3>Front-end</h3><ul><li>JavaScript (ES6+)</li><li>TypeScript</li><li>React</li><li>Next.js (App Router)</li><li>HTML5 e CSS3</li><li>Tailwind CSS</li><li>Responsividade</li></ul></div>
+    <div><h3>E-commerce e CMS</h3><ul><li>Shopify Liquid e Shopify CLI</li><li>Temas e seções customizadas</li><li>Metafields e metaobjects</li><li>VTEX IO/CMS</li><li>WordPress e ACF</li></ul></div>
+    <div><h3>Integrações e ferramentas</h3><ul><li>APIs REST</li><li>Git/GitHub</li><li>Node.js, pnpm/npm</li><li>Docker e WSL2</li><li>Vercel</li><li>Ferramentas de depuração</li></ul></div>
+    <div><h3>Infraestrutura e processos</h3><ul><li>Suporte N2 e troubleshooting</li><li>Redes</li><li>Windows/Linux</li><li>Active Directory</li><li>Acesso remoto</li><li>ITIL/COBIT</li></ul></div>
+  </div>
+</div></section>
+
+<section id="formacao"><div class="in">
+  <h2>Formação</h2>
+  <div class="form">
+    <div><h3>Cursos</h3><ul><li>Tailwind CSS<br><span class="mute">Origamid, 2025, 16 horas. <a href="https://www.origamid.com/certificate/5b468894" target="_blank" rel="noopener">Ver certificado</a></span></li><li>Análise e Desenvolvimento de Sistemas<br><span class="mute">UNIP, curso incompleto</span></li><li>Web Designer<br><span class="mute">SENAI, 2009</span></li><li>Montagem e Manutenção de Computadores<br><span class="mute">SENAI, 2006</span></li></ul></div>
+    <div><h3>Certificações</h3><ul><li>VTEX Developer</li><li>VTEX Implementation</li><li>COBIT 4.1 Foundation</li><li>ITIL v3 Foundation</li><li>ISO 27002</li><li>ISO 20000</li><li>Cloud Computing Foundation</li></ul></div>
+    <div><h3>Idiomas</h3><ul><li>Inglês<br><span class="mute">B1, intermediário</span></li></ul></div>
+  </div>
+</div></section>
+
+<section class="cena fim" id="contato">
+  <canvas data-vista="contato" aria-hidden="true"></canvas>
+  <div class="in"><form id="form">
+    <fieldset><legend><h2>Qual é a sua maior dificuldade hoje?</h2></legend>
+      <div class="ops" id="ops"></div></fieldset>
+    <div class="campo"><label for="msg" id="msg-l">Conte um pouco mais</label><textarea id="msg" name="mensagem" rows="4" required></textarea></div>
+    <div class="par">
+      <div class="campo"><label for="nome">Seu nome</label><input id="nome" name="nome" autocomplete="name" required></div>
+      <div class="campo"><label for="email">Seu e-mail</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+    </div>
+    <input class="mel" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <div class="envia"><button class="bt" type="submit">Enviar mensagem</button><p id="aviso" class="mute"></p></div>
+    <p id="status" role="status"></p>
+  </form></div>
+</section>
+</main>
+<footer><div class="in"><span>Felipe Marques</span><a href="#">Voltar ao topo</a></div></footer>
+
+<script>
+// Planeta visto da órbita, desenhado em um shader WebGL2. Sem WebGL2, fica o degradê do CSS.
+{
+  const VS = `#version 300 es
+  void main(){ vec2 p = vec2((gl_VertexID<<1)&2, gl_VertexID&2); gl_Position = vec4(p*2.-1.,0.,1.); }`;
+  const FS = `#version 300 es
+  precision highp float; out vec4 o; uniform vec2 tam, centro; uniform float raio, giro; uniform vec3 sol;
+  float h3(vec3 p){ p = fract(p*.1031); p += dot(p, p.zyx+31.32); return fract((p.x+p.y)*p.z); }
+  float ruido(vec3 p){ vec3 i = floor(p), f = fract(p); f = f*f*(3.-2.*f);
+    return mix(mix(mix(h3(i),h3(i+vec3(1,0,0)),f.x),mix(h3(i+vec3(0,1,0)),h3(i+vec3(1,1,0)),f.x),f.y),
+               mix(mix(h3(i+vec3(0,0,1)),h3(i+vec3(1,0,1)),f.x),mix(h3(i+vec3(0,1,1)),h3(i+vec3(1,1,1)),f.x),f.y),f.z); }
+  float fbm(vec3 p){ float s = 0., a = .5; for(int i=0;i<6;i++){ s += a*ruido(p); p = p*2.03+vec3(1.7,9.2,3.1); a *= .5; } return s; }
+  void main(){
+    vec2 uv = (gl_FragCoord.xy - .5*tam)/tam.y, q = uv - centro; float d = length(q); vec2 rad = q/d;
+    vec3 c = vec3(0);
+    float lado = dot(rad, normalize(sol.xy)), px = 1./tam.y;
+    // estrelas
+    vec2 g = uv*70., gi = floor(g); float e = h3(vec3(gi, 3.));
+    if(e > .965) c += vec3(.75)*smoothstep(.07, 0., length(fract(g)-.5-.3*(vec2(h3(vec3(gi,5.)),h3(vec3(gi,7.)))-.5)))*(e-.965)*28.;
+    // atmosfera fora do disco
+    float alt = max(d - raio, 0.), luzb = smoothstep(-.35, 1., lado);
+    vec3 ceu = vec3(.16,.42,1.)*exp(-alt*34.)*1.1 + vec3(.55,.8,1.)*exp(-alt*150.)*1.5;
+    vec3 fora = c*(1.-exp(-alt*30.)*luzb) + ceu*pow(luzb, 2.2);
+    vec3 n = vec3(q, sqrt(max(raio*raio - d*d, 0.)))/raio;
+    float cg = cos(giro), sg = sin(giro); vec3 p = vec3(cg*n.x + sg*n.z, n.y, cg*n.z - sg*n.x);
+    vec3 dentro = vec3(0);
+    if(d < raio + px*2.){
+      float dia = dot(n, sol), t = fbm(p*3.2 + 4.), terra = smoothstep(.49, .53, t);
+      vec3 w = p*5. + 1.4*vec3(fbm(p*4.), fbm(p*4.+7.), fbm(p*4.+13.));
+      float nuv = smoothstep(.46, .72, fbm(w*vec3(1.,1.7,1.)));
+      vec3 solo = mix(vec3(.012,.05,.13), mix(vec3(.09,.11,.05), vec3(.27,.2,.12), smoothstep(.52,.68,t)), terra);
+      solo = mix(solo, vec3(.85,.88,.92), nuv*.9);
+      float l = smoothstep(-.06, .5, dia);
+      vec3 ocaso = mix(vec3(1.,.42,.18), vec3(1.), smoothstep(-.02, .3, dia));
+      dentro = solo*l*ocaso*1.5 + solo*vec3(.010,.016,.028);
+      // cidades no lado escuro
+      vec2 ll = vec2(atan(p.x, p.z), asin(clamp(p.y,-1.,1.)))*250.; vec2 li = floor(ll);
+      float pop = smoothstep(.5, .72, fbm(p*13. + 2.)), hc = h3(vec3(li, 11.));
+      float ponto = smoothstep(.42, 0., length(fract(ll)-.5-.75*(vec2(hc, h3(vec3(li,17.)))-.5)))*step(.45, hc);
+      float cid = terra*pop*(ponto*2.6 + .05)*smoothstep(.05,-.12, dia)*(1.-nuv*.85);
+      dentro += vec3(1.,.66,.32)*cid*.8;
+      float borda = pow(1.-n.z, 3.);
+      dentro += (vec3(.18,.45,1.)*borda*1.1 + vec3(.6,.82,1.)*pow(1.-n.z, 14.)*1.6)*pow(luzb, 2.);
+    }
+    c = mix(dentro, fora, smoothstep(raio-px, raio+px, d));
+    // clarão do sol nascendo na borda
+    float s = length(uv - (centro + normalize(sol.xy)*raio));
+    c += vec3(1.,.9,.78)*(.006*exp(-s*3.5)/(s*s*7.+.005)) + vec3(.45,.65,1.)*exp(-s*5.)*.22;
+    c = 1.-exp(-c*1.25); c = pow(c, vec3(1./2.2)); c += (h3(vec3(gl_FragCoord.xy, 1.))-.5)/200.;
+    o = vec4(c, 1.);
+  }`;
+  const vistas = {
+    abertura: r => r > 1 ? {centro: [.3, -1.22], raio: 1.5, sol: [.52, .5, -.62]} : {centro: [.05, -1.0], raio: 1.24, sol: [.3, .62, -.66]},
+    contato: r => r > 1 ? {centro: [.52, -.1], raio: .62, sol: [.8, .5, -.25]} : {centro: [.08, .3], raio: .2, sol: [.8, .5, -.25]}
+  };
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const cria = tela => {
+    const gl = tela.getContext('webgl2', {antialias: false, alpha: false}); if (!gl) return tela.remove();
+    const pr = gl.createProgram();
+    for (const [t, src] of [[gl.VERTEX_SHADER, VS], [gl.FRAGMENT_SHADER, FS]]) { const s = gl.createShader(t); gl.shaderSource(s, src); gl.compileShader(s); gl.attachShader(pr, s); }
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) { console.error(gl.getProgramInfoLog(pr)); return tela.remove(); }
+    gl.useProgram(pr); gl.bindVertexArray(gl.createVertexArray());
+    const u = n => gl.getUniformLocation(pr, n), U = {tam: u('tam'), centro: u('centro'), raio: u('raio'), giro: u('giro'), sol: u('sol')};
+    let visivel = false, ultimo = -1e9;
+    const pinta = agora => {
+      const d = min(devicePixelRatio || 1, 1.5), W = tela.clientWidth*d | 0, H = tela.clientHeight*d | 0; if (!W || !H) return;
+      if (tela.width !== W || tela.height !== H) { tela.width = W; tela.height = H; }
+      const v = vistas[tela.dataset.vista](W/H), m = Math.hypot(...v.sol);
+      gl.viewport(0, 0, W, H); gl.uniform2f(U.tam, W, H); gl.uniform2f(U.centro, ...v.centro); gl.uniform1f(U.raio, v.raio);
+      gl.uniform3f(U.sol, ...v.sol.map(x => x/m)); gl.uniform1f(U.giro, .6 + (parado ? 0 : agora*6e-6)); gl.drawArrays(gl.TRIANGLES, 0, 3);
+    };
+    const quadro = agora => {
+      if (!visivel) return;
+      if (agora - ultimo > 32) { ultimo = agora; pinta(agora); }
+      if (!parado) requestAnimationFrame(quadro);
+    };
+    const olho = new IntersectionObserver(e => { const antes = visivel; visivel = e[e.length-1].isIntersecting; if (visivel && !antes) requestAnimationFrame(quadro); }); olho.observe(tela);
+    const tamanho = new ResizeObserver(() => { if (visivel) pinta(performance.now()); }); tamanho.observe(tela);
+    tela.addEventListener('webglcontextlost', () => tela.remove());
+  };
+  const {min} = Math;
+  document.querySelectorAll('canvas[data-vista]').forEach(cria);
+}
+</script>
+<script>
+// Formulário de contato
+{
+  // ENVIO DIRETO: cole aqui o endereço do seu formulário (ex.: Formspree). Vazio = abre o e-mail do visitante com a mensagem pronta.
+  const DESTINO = '';
+  const EMAIL = 'felipe-marques@live.com';
+  // [opção, pergunta seguinte, exemplo de resposta]
+  const temas = [
+    ['Melhorar minha loja Shopify', 'O que a sua loja Shopify precisa fazer e ainda não faz?', 'Ex.: personalizar produtos, criar uma seção nova, filtrar por variantes'],
+    ['Evoluir minha loja VTEX', 'O que está travando a sua loja VTEX?', 'Ex.: ajustar o layout, criar um componente, corrigir um erro'],
+    ['Criar um site ou aplicação', 'O que você quer colocar no ar?', 'Ex.: um site em WordPress, uma aplicação em Next.js'],
+    ['Integrar sistemas por API', 'Quais sistemas precisam conversar entre si?', 'Ex.: o site e o sistema que guarda os produtos'],
+    ['Melhorar SEO e experiência de compra', 'O que você percebe hoje no seu site?', 'Ex.: aparece pouco no Google, clientes desistem no meio da compra'],
+    ['Tenho uma vaga', 'Conte sobre a vaga', 'Ex.: empresa, tecnologias, modelo de trabalho'],
+    ['Outro assunto', 'Como posso ajudar?', '']
+  ];
+  const $ = s => document.querySelector(s), form = $('#form'), status = $('#status'), botao = form.querySelector('button');
+  temas.forEach(([nome], i) => {
+    const l = document.createElement('label'), r = document.createElement('input');
+    Object.assign(r, {type: 'radio', name: 'dificuldade', value: nome, required: true, id: 'op' + i});
+    l.append(r, nome); $('#ops').append(l);
+  });
+  $('#ops').onchange = e => { const t = temas.find(t => t[0] === e.target.value); $('#msg-l').textContent = t[1]; $('#msg').placeholder = t[2]; };
+  const diz = (texto, comEmail) => {
+    status.textContent = texto;
+    if (comEmail) { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; status.append(' ', a); }
+  };
+  if (!DESTINO) $('#aviso').textContent = 'O botão abre o seu programa de e-mail com a mensagem pronta. É só confirmar o envio por lá.';
+  form.onsubmit = async e => {
+    e.preventDefault();
+    const d = new FormData(form); if (d.get('_gotcha')) return;
+    if (!DESTINO) {
+      const corpo = [d.get('mensagem'), '', d.get('nome'), d.get('email')].join('\r\n'), a = document.createElement('a');
+      a.href = `mailto:${EMAIL}?subject=${encodeURIComponent(d.get('dificuldade') + ' | ' + d.get('nome'))}&body=${encodeURIComponent(corpo)}`;
+      document.body.append(a); a.click(); a.remove();
+      return diz('O e-mail não abriu? Escreva para', true);
+    }
+    botao.disabled = true; diz('Enviando...');
+    try {
+      const r = await fetch(DESTINO, {method: 'POST', body: d, headers: {Accept: 'application/json'}});
+      if (!r.ok) throw Error(r.status);
+      form.reset(); diz('Mensagem enviada. Respondo no e-mail que você informou.');
+    } catch { diz('Não consegui enviar agora. Tente de novo ou escreva para', true); }
+    botao.disabled = false;
+  };
+}
+</script>
+</body>
+</html>
