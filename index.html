@@ -103,6 +103,14 @@ fieldset{border:0;margin:0;padding:0}legend{padding:0}
 button.bt{font-family:inherit;border-radius:0;background-color:transparent;cursor:pointer}button.bt:disabled{opacity:.6;cursor:wait}
 #status{margin-top:18px;min-height:1.6em;font-weight:500}
 @media(max-width:600px){.par{grid-template-columns:minmax(0,1fr)}.envia .bt{width:100%}}
+/* Pop-up de agradecimento */
+dialog{width:min(560px,calc(100vw - 40px));padding:clamp(28px,5vw,48px);border:0;background:#fff;color:#000;color-scheme:light}
+dialog::backdrop{background:#000000bf}
+dialog h2{font-size:clamp(30px,4.5vw,44px)}
+dialog p{margin-top:16px;font-size:20px;line-height:1.45}
+dialog b{font-weight:600;overflow-wrap:anywhere}
+dialog button.bt{margin-top:28px;border-color:#000;color:#000;background-image:linear-gradient(#000,#000)}
+dialog button.bt:hover{color:#fff}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -201,6 +209,11 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
     <p id="status" role="status"></p>
   </form></div>
 </section>
+<dialog id="obrigado" aria-labelledby="obrigado-t">
+  <h2 id="obrigado-t">Obrigado pelo contato!</h2>
+  <p>Recebemos sua mensagem e entraremos em contato pelo e-mail <b id="obrigado-e"></b>.</p>
+  <form method="dialog"><button class="bt" autofocus>Fechar</button></form>
+</dialog>
 </main>
 <footer><div class="in"><span>Felipe Marques</span><a href="#">Voltar ao topo</a></div></footer>
 
@@ -317,6 +330,8 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
     status.textContent = texto;
     if (comEmail) { const a = document.createElement('a'); a.href = 'mailto:' + EMAIL; a.textContent = EMAIL; status.append(' ', a); }
   };
+  // Clicar fora do pop-up também fecha
+  $('#obrigado').onclick = e => { if (e.target === e.currentTarget) { const r = e.target.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) e.target.close(); } };
   form.onsubmit = async e => {
     e.preventDefault();
     const d = new FormData(form); if (d.get('_gotcha')) return;
@@ -328,7 +343,7 @@ button.bt{font-family:inherit;border-radius:0;background-color:transparent;curso
       // no-cors: o Google não deixa o site ler a resposta, só uma falha de conexão é detectada
       await fetch(DESTINO, {method: 'POST', mode: 'no-cors', body: corpo});
       form.reset(); $('#msg-l').textContent = 'Conte um pouco mais'; $('#msg').placeholder = '';
-      diz('Mensagem enviada. Em breve entro em contato.');
+      diz(''); $('#obrigado-e').textContent = corpo.get(CAMPOS.email); $('#obrigado').showModal();
     } catch { diz('Não consegui enviar agora. Tente de novo ou escreva para', true); }
     botao.disabled = false;
   };
